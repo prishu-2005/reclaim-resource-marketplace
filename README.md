@@ -48,6 +48,22 @@ ReClaim uses a rule-based scoring system to match resources.
 The system ranks resources according to these matching criteria.
 
 ## 🛠️ Technology Stack
+## 📸 Application Screenshots
+
+### Dashboard
+![ReClaim Dashboard](screenshots/dashboard.png)
+
+### Marketplace
+![ReClaim Marketplace](screenshots/marketplace.png)
+
+### Create Resource
+![Create Resource](screenshots/create-resource.png)
+
+### Matching System
+![Resource Matching](screenshots/matching.png)
+
+### Transaction History
+![Transaction History](screenshots/transactions.png)
 
 ### Frontend
 - React.js
