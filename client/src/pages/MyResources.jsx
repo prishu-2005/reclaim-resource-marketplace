@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
@@ -101,6 +102,7 @@ function MyResources() {
 
   const cancelEditing = () => {
     setEditingId(null);
+    setError('');
   };
 
   const handleEditChange = (event) => {
@@ -339,6 +341,14 @@ function MyResources() {
                         <X size={20} />
                       </button>
                     </div>
+
+                    {/* Inline Error Message */}
+                    {error && (
+                      <div className="mb-4 flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+                        <AlertCircle size={18} className="mt-0.5 shrink-0" />
+                        <span>{error}</span>
+                      </div>
+                    )}
 
                     <div className="space-y-3">
                       <input

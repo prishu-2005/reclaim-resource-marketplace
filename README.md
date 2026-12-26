@@ -1,43 +1,67 @@
-# ReClaim – Resource Recovery Marketplace
+# ReClaim – Resource Recovery Marketplace ♻️
 
-A MERN-stack web application that connects individuals and businesses who have reusable or surplus resources with people who need them.
+**A MERN-stack marketplace that connects individuals and businesses to exchange reusable and surplus resources instead of sending them to waste.**
 
-ReClaim encourages resource recovery, reuse, and sustainable consumption through a digital marketplace.
+ReClaim is a full-stack web application designed to encourage resource reuse and support a more sustainable approach to waste management. Users can list available materials, discover resources offered by others, send requests, and manage exchanges through a single platform.
 
 ## 🌐 Live Application
 
-- **Frontend:** https://reclaim-marketplace-app.vercel.app
-- **Backend:** https://reclaim-api-746y.onrender.com
-- **GitHub:** https://github.com/prishu-2005/reclaim-resource-marketplace
+**Live Demo:** https://reclaim-marketplace-app.vercel.app
 
-## 🎯 Problem Statement
+**GitHub Repository:** https://github.com/prishu-2005/reclaim-resource-marketplace
 
-Reusable materials and surplus resources are often discarded because people lack an easy way to connect with others who can use them.
+---
 
-ReClaim addresses this problem by allowing users to list available resources, discover useful materials, and request resources from others.
+## 📌 Project Overview
 
-## ✨ Features
+Many reusable materials are discarded simply because people and businesses do not have an easy way to find someone who needs them.
 
-- User registration and login.
-- JWT-based authentication.
-- Individual and business accounts.
-- User profile management.
-- Create, edit, and delete resource listings.
-- Browse and search available resources.
-- Filter resources by category and location.
-- Send and manage resource requests.
+ReClaim addresses this problem by providing a marketplace where users can:
+
+- List surplus or reusable resources.
+- Browse resources posted by other users.
+- Request materials from resource owners.
 - Accept or reject incoming requests.
-- Track resource availability and quantities.
-- Rule-based resource matching.
-- Dashboard statistics.
-- Transaction history.
-- Responsive interface for desktop and mobile.
+- Track accepted exchanges and transaction history.
+- Discover relevant resources through a matching system.
 
-## 🧠 Matching Algorithm
+The application supports both individual and business accounts.
 
-ReClaim uses a rule-based scoring system to match resources.
+## ✨ Key Features
 
-| Criteria | Weight |
+### 1. User Authentication
+- User registration and login.
+- Individual and business account types.
+- Password hashing using bcrypt.
+- JWT-based authentication.
+- Protected application routes.
+
+### 2. Resource Marketplace
+- Browse available resources.
+- View individual resource details.
+- Search and discover reusable materials.
+- View resource owner information.
+- Filter resource availability through the marketplace.
+
+### 3. Resource Management
+- Create resource listings.
+- Edit existing listings.
+- Delete listings.
+- Manage resource quantities and availability.
+- View personal listings through My Listings.
+
+### 4. Resource Requests
+- Send requests for available resources.
+- Specify requested quantities.
+- Include an optional message.
+- View received and sent requests.
+- Accept or reject incoming requests.
+- Track request status.
+
+### 5. Resource Matching
+ReClaim includes a rule-based matching system that calculates a relevance score using four factors:
+
+| Matching Factor | Weight |
 |---|---:|
 | Category | 40% |
 | Location | 30% |
@@ -45,25 +69,26 @@ ReClaim uses a rule-based scoring system to match resources.
 | Condition | 10% |
 | **Total** | **100%** |
 
-The system ranks resources according to these matching criteria.
+The system uses these factors to help users discover potentially relevant resources.
+
+### 6. Dashboard
+- View resource and request statistics.
+- Monitor marketplace activity.
+- Access important application sections.
+
+### 7. Transaction Management
+- View accepted and completed exchanges.
+- Track transaction history.
+- Mark eligible transactions as completed.
+
+### 8. User Profile
+- View profile information.
+- Update personal details.
+- Manage account information.
+
+---
 
 ## 🛠️ Technology Stack
-## 📸 Application Screenshots
-
-### Dashboard
-![ReClaim Dashboard](screenshots/dashboard.png)
-
-### Marketplace
-![ReClaim Marketplace](screenshots/marketplace.png)
-
-### Create Resource
-![Create Resource](screenshots/create-resource.png)
-
-### Matching System
-![Resource Matching](screenshots/matching.png)
-
-### Transaction History
-![Transaction History](screenshots/transactions.png)
 
 ### Frontend
 - React.js
@@ -78,30 +103,42 @@ The system ranks resources according to these matching criteria.
 ### Backend
 - Node.js
 - Express.js
+- JavaScript (ES Modules)
 - MongoDB
 - Mongoose
 - JWT
 - bcryptjs
-- Express Validator
+- express-validator
+- CORS
+- dotenv
 
-### Deployment
-- Vercel
-- Render
-- MongoDB Atlas
-- GitHub
+### Deployment and Tools
+- Git and GitHub
+- Vercel – Frontend deployment
+- Render – Backend deployment
+- MongoDB Atlas – Database hosting
+- Visual Studio Code
+- Code0 – AI-assisted development
 
-## 📁 Project Structure
+---
+
+## 🏗️ Project Architecture
+
+ReClaim follows a frontend-backend architecture.
 
 ```text
-Re-Claim/
+ReClaim/
 │
 ├── client/
-│   └── src/
-│       ├── context/
-│       ├── pages/
-│       ├── services/
-│       ├── App.jsx
-│       └── main.jsx
+│   ├── public/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── pages/
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   ├── package.json
+│   └── vite.config.js
 │
 ├── server/
 │   ├── config/
@@ -109,85 +146,54 @@ Re-Claim/
 │   ├── middleware/
 │   ├── models/
 │   ├── routes/
-│   ├── services/
-│   ├── app.js
+│   ├── package.json
 │   └── server.js
 │
+├── screenshots/
+├── .gitignore
 └── README.md
 ```
 
-## ⚙️ Installation and Setup
+The frontend communicates with the Express REST API using Axios. The backend processes requests, applies authentication and authorization checks, and interacts with MongoDB through Mongoose.
 
-### Prerequisites
+---
 
-- Node.js
-- npm
-- MongoDB Atlas account
-- Git
+## 🗄️ Database Models
 
-### 1. Clone the repository
+The application uses MongoDB with Mongoose models.
 
-```bash
-git clone https://github.com/prishu-2005/reclaim-resource-marketplace.git
-cd reclaim-resource-marketplace
-```
+### User
+Stores:
+- Name
+- Email
+- Hashed password
+- Account role
+- Phone number
+- Location
+- Profile information
 
-### 2. Backend Setup
+### Resource
+Stores:
+- Resource title and description
+- Category
+- Total and available quantity
+- Unit
+- Condition
+- Location
+- Images
+- Owner reference
+- Availability status
 
-```bash
-cd server
-npm install
-```
+### ResourceRequest
+Stores information about resource requests, including:
+- Requester
+- Resource
+- Requested quantity
+- Message
+- Request status
 
-Create a `.env` file inside the `server` folder:
-
-```env
-PORT=5000
-MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_jwt_secret
-JWT_EXPIRES_IN=1d
-CLIENT_URL=http://localhost:5173
-```
-
-Start the backend:
-
-```bash
-npm run dev
-```
-
-### 3. Frontend Setup
-
-Open another terminal:
-
-```bash
-cd client
-npm install
-```
-
-Create a `.env` file inside the `client` folder:
-
-```env
-VITE_API_URL=http://localhost:5000/api
-```
-
-Start the frontend:
-
-```bash
-npm run dev
-```
-
-Open `http://localhost:5173` in your browser.
+---
 
 ## 🔌 API Endpoints
 
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/api/auth/register` | Register a user |
-| POST | `/api/auth/login` | Login |
-| GET | `/api/auth/me` | Get current user |
-| GET | `/api/profile` | Get profile |
-| PUT | `/api/profile` | Update profile |
-| GET | `/api/resources` | Get resources |
-| POST | `/api/resources` | Create resource |
-| GET | `/api/resources/my-listings` | Get own listings |
-| GET | `/api/resources/:id
+All endpoints use the `/api` base

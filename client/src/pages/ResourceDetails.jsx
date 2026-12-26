@@ -58,7 +58,7 @@ function ResourceDetails() {
   }, [id]);
 
   const isOwner =
-    resource?.owner?._id?.toString() === user?._id?.toString();
+    resource?.owner?._id?.toString() === user?.id?.toString();
 
   const isAvailable =
     resource?.status === 'available' &&

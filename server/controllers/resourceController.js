@@ -1,3 +1,4 @@
+
 import mongoose from 'mongoose';
 import Resource from '../models/Resource.js';
 
@@ -59,7 +60,7 @@ export const getResources = async (req, res) => {
       status: 'available',
       availableQuantity: { $gt: 0 },
     })
-      .populate('owner', 'name email role location')
+      .populate('owner', 'name role location')
       .sort({ createdAt: -1 });
 
     return res.status(200).json({
@@ -116,7 +117,7 @@ export const getResourceById = async (req, res) => {
     }
 
     const resource = await Resource.findById(id)
-      .populate('owner', 'name email role location');
+      .populate('owner', 'name role location');
 
     if (!resource) {
       return res.status(404).json({
@@ -180,25 +181,57 @@ export const updateResource = async (req, res) => {
       });
     }
 
-    if (updates.quantity !== undefined) {
-      const quantity = Number(updates.quantity);
+    let filter = {
+      _id: id,
+      owner: req.user._id,
+    };
 
-      if (!Number.isFinite(quantity) || quantity <= 0) {
+    if (updates.quantity !== undefined) {
+      const newQuantity = Number(updates.quantity);
+
+      if (!Number.isFinite(newQuantity) || newQuantity <= 0) {
         return res.status(400).json({
           success: false,
           message: 'Quantity must be greater than zero.',
         });
       }
 
-      updates.quantity = quantity;
-      updates.availableQuantity = quantity;
+      const existingResource = await Resource.findOne({
+        _id: id,
+        owner: req.user._id,
+      });
+
+      if (!existingResource) {
+        return res.status(404).json({
+          success: false,
+          message: 'Resource not found or you are not the owner.',
+        });
+      }
+
+      const committedQuantity =
+        existingResource.quantity - existingResource.availableQuantity;
+
+      const newAvailableQuantity =
+        existingResource.availableQuantity +
+        (newQuantity - existingResource.quantity);
+
+      if (newQuantity < committedQuantity || newAvailableQuantity < 0) {
+        return res.status(400).json({
+          success: false,
+          message:
+            'Quantity cannot be reduced below the amount already committed to accepted requests.',
+        });
+      }
+
+      updates.quantity = newQuantity;
+      updates.availableQuantity = newAvailableQuantity;
+
+      filter.quantity = existingResource.quantity;
+      filter.availableQuantity = existingResource.availableQuantity;
     }
 
     const resource = await Resource.findOneAndUpdate(
-      {
-        _id: id,
-        owner: req.user._id,
-      },
+      filter,
       updates,
       {
         new: true,
@@ -207,6 +240,14 @@ export const updateResource = async (req, res) => {
     );
 
     if (!resource) {
+      if (updates.quantity !== undefined) {
+        return res.status(409).json({
+          success: false,
+          message:
+            'Resource inventory changed during this update. Please refresh and try again.',
+        });
+      }
+
       return res.status(404).json({
         success: false,
         message: 'Resource not found or you are not the owner.',
